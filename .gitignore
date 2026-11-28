@@ -63,6 +63,10 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Node / Electron / Capacitor
+node_modules/
+dist-windows/
+
 # Cloudflare local, binaires compilés & certificats (ne jamais pousser)
 .wrangler/
 .dev.vars

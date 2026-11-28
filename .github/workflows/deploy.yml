@@ -1,53 +1,34 @@
-name: Build & Deploy Web (Cloudflare + GitHub Pages)
+name: Build Windows (.exe) — Electron
 
 on:
+  workflow_dispatch:
   push:
-    branches:
-      - main
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
 
 jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
+  build-windows:
+    runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          channel: 'stable'
+          node-version: '20'
 
       - name: Install dependencies
-        run: flutter pub get
+        run: npm install
 
-      - name: Build Web for Cloudflare (calculosore.faunedamental.fr)
-        run: |
-          flutter build web --release --base-href "/"
-          cat << 'EOF' > build/web/wrangler.jsonc
-          {
-            "name": "calculosore",
-            "compatibility_date": "2026-01-01",
-            "assets": {
-              "directory": ".",
-              "not_found_handling": "single-page-application"
-            }
-          }
-          EOF
+      - name: Build Windows portable & installer (.exe)
+        run: npm run desktop:build
 
-      - name: Publish Cloudflare branch (cloudflare-web)
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
         with:
-          folder: build/web
-          branch: cloudflare-web
-
-      - name: Build Web for GitHub Pages (archive / redirection)
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
-
-      - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          folder: build/web
-          branch: gh-pages
+          name: Calculosore-Windows
+          path: dist-windows/*.exe

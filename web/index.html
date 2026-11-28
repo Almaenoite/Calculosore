@@ -1,46 +1,122 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="$FLUTTER_BASE_HREF">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Calculosore - Simulateur de calcul pour enfants">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Calculosore">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Calculosore</title>
-  <link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B6B8C" />
+  <meta name="description" content="Calculosore — Simulateur d'opérations posées pour enfants (additions, soustractions, multiplications, décimaux et retenues). Suite Faunedamental." />
+  <title>Calculosore — Faunedamental</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icons/Icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/faunedamental-theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <!-- En-tête pilule flottante Atelier Papier -->
+  <div class="fd-header-wrap">
+    <header class="fd-header">
+      <div class="fd-header-left">
+        <a class="fd-back-portal" href="https://faunedamental.fr/" title="Retour au portail Faunedamental">
+          <img src="assets/faunedamental-logo.svg" alt="Faunedamental" />
+          <span>Faunedamental</span>
+        </a>
+        <span class="fd-header-divider" aria-hidden="true"></span>
+        <div class="fd-brand">
+          <div class="fd-brand-logo-wrap">
+            <img src="icons/Icon-192.png" alt="Logo Calculosore" class="fd-brand-logo" />
+          </div>
+          <div>
+            <h1 class="fd-brand-title">Calculosore</h1>
+            <span class="fd-brand-tagline">Opérations posées</span>
+          </div>
+        </div>
+      </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+      <div class="fd-header-actions">
+        <button type="button" class="btn btn-soft" id="btnSaved" title="Calculs enregistrés dans votre compte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Calculs</span>
+          <span class="fd-pro-pill pro-lock-badge">PRO</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="btnVerify" title="Vérifier l'alignement et le résultat du calcul">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>Vérifier</span>
+          <span class="fd-pro-pill pro-lock-badge">PRO</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="btnReset" title="Tout effacer" aria-label="Tout effacer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6M14 11v6" />
+          </svg>
+        </button>
+
+        <button type="button" class="account-btn" id="accountBtn" title="Compte et Pass Éducatif Pro">
+          <span class="account-avatar" id="accountAvatar" aria-hidden="true"></span>
+          <span id="accountLabel">Connexion</span>
+          <span class="fd-pro-pill" id="accountProPill" hidden>PRO</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Notification retour Stripe -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button type="button" class="toast-close" id="toastClose" aria-label="Fermer">&times;</button>
+  </div>
+
+  <!-- Grille de calcul interactive -->
+  <main class="workspace" aria-label="Grille d'opérations posées">
+    <div class="grid-sheet" id="gridSheet"></div>
+  </main>
+
+  <!-- Bourse à retenue latérale -->
+  <aside class="carry-pouch" id="carryPouch" aria-label="Bourse à retenue">
+    <div class="pouch-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" />
+        <path d="M4 6v12c0 1.1.9 2 2 2h14v-4" />
+        <path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z" />
+      </svg>
+      <span>Retenue</span>
+    </div>
+    <div class="pouch-slot" id="pouchSlot" role="button" tabindex="0" aria-label="Bourse à retenue"></div>
+    <div class="pouch-hint" id="pouchHint">Appui long : choisir</div>
+  </aside>
+
+  <!-- Légende pédagogique et zoom -->
+  <footer class="bottom-bar">
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-thousand);"></span> Milliers</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-hundred);"></span> Centaines</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-ten);"></span> Dizaines</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-unit);"></span> Unités</span>
+    <span>Clic : défiler · Appui long / clic droit : choisir</span>
+    <div class="zoom-controls">
+      <button type="button" class="zoom-btn" id="zoomOut" title="Dézoomer" aria-label="Dézoomer">−</button>
+      <button type="button" class="zoom-btn" id="zoomIn" title="Zoomer" aria-label="Zoomer">+</button>
+    </div>
+  </footer>
+
+  <!-- Modale unique -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/grid.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>

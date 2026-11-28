@@ -28,12 +28,13 @@ Pensé pour reproduire fidèlement le passage à l'écrit en colonnes sur tablea
   - **Enregistrement cloud des calculs** pour les recharger en un clic sur Web, Windows et mobile.
   - **Un seul compte Google et un seul abonnement** débloquent les fonctionnalités Pro sur **Calculosore**, **CaméléMots**, **Léoparle** et les futures applications Faunedamental (avec période de grâce hors-ligne de 7 jours en classe).
 
-## Développement & déploiement Web (Cloudflare)
+## Développement & déploiement (Architecture unifiée Faunedamental)
 
-Le projet est développé en **Flutter** (Web + Windows).
+Calculosore partage exactement la même architecture légère que **CaméléMots** et **Léoparle** (HTML/CSS/JS pur + charte *Atelier Papier*) :
 
-- À chaque `push` sur `main`, le workflow GitHub Actions (`.github/workflows/deploy.yml`) compile automatiquement la version Web (`flutter build web --release --base-href "/"`) et la publie sur la branche **`cloudflare-web`** avec son fichier `wrangler.jsonc`.
-- Cloudflare Workers déploie automatiquement cette branche sur `calculosore.faunedamental.fr`.
+- **Web / PWA (Cloudflare) :** le fichier `wrangler.jsonc` déploie directement le dossier `./web` sur **Cloudflare Workers** à chaque `git push` sur la branche `main` (zéro compilation, mise en ligne en quelques secondes).
+- **Windows (`.exe` portable + installateur) :** via **Electron** (`npm run desktop:dev` / `npm run desktop:build`, ou workflow GitHub Actions manuel dans l'onglet *Actions*).
+- **Android (Google Play Store) :** via **Capacitor** (`npm run android:init`, `npm run android:sync`, `npm run android:open`).
 
 ## Contact
 

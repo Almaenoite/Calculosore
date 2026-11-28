@@ -1,0 +1,8 @@
+{
+  "appId": "com.calculosore.app",
+  "appName": "Calculosore",
+  "webDir": "web",
+  "server": {
+    "androidScheme": "https"
+  }
+}
