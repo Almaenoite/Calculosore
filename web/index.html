@@ -97,11 +97,13 @@
 
   <!-- Légende pédagogique et zoom -->
   <footer class="bottom-bar">
-    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-thousand);"></span> Milliers</span>
-    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-hundred);"></span> Centaines</span>
-    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-ten);"></span> Dizaines</span>
-    <span class="legend-item"><span class="legend-dot" style="background:var(--rank-unit);"></span> Unités</span>
-    <span>Clic : défiler · Appui long / clic droit : choisir</span>
+    <div class="legend-items">
+      <span class="legend-item"><span class="legend-dot" style="background:var(--rank-thousand);"></span><span class="legend-label">Milliers</span><span class="legend-short">M</span></span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--rank-hundred);"></span><span class="legend-label">Centaines</span><span class="legend-short">C</span></span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--rank-ten);"></span><span class="legend-label">Dizaines</span><span class="legend-short">D</span></span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--rank-unit);"></span><span class="legend-label">Unités</span><span class="legend-short">U</span></span>
+    </div>
+    <span class="legend-hint">Clic : défiler · Appui long / clic droit : choisir</span>
     <div class="zoom-controls">
       <button type="button" class="zoom-btn" id="zoomOut" title="Dézoomer" aria-label="Dézoomer">−</button>
       <button type="button" class="zoom-btn" id="zoomIn" title="Zoomer" aria-label="Zoomer">+</button>

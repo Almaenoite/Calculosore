@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calculosore-ap-v1';
+const CACHE_NAME = 'calculosore-ap-v2';
 const ASSETS = [
   './',
   './index.html',
