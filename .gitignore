@@ -48,6 +48,13 @@ build/web/
 # Symbolication related
 app.*.symbols
 
+# Documentation interne / scripts SQL / variables d'environnement (ne jamais pousser)
+/docs/
+/backend/
+.supabase/
+.env
+.env.*
+
 # Obfuscation related
 app.*.map.json
 
@@ -55,3 +62,20 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Cloudflare local, binaires compilés & certificats (ne jamais pousser)
+.wrangler/
+.dev.vars
+**/.temp/
+*.exe
+*.msi
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.p12
+*.key

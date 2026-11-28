@@ -1,9 +1,9 @@
-name: Deploy to GitHub Pages
+name: Build & Deploy Web (Cloudflare + GitHub Pages)
 
 on:
   push:
     branches:
-      - main # Changez en 'master' si votre branche principale s'appelle master
+      - main
 
 permissions:
   contents: write
@@ -20,10 +20,31 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Build Web
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Web for Cloudflare (calculosore.faunedamental.fr)
         run: |
-          flutter pub get
-          flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+          flutter build web --release --base-href "/"
+          cat << 'EOF' > build/web/wrangler.jsonc
+          {
+            "name": "calculosore",
+            "compatibility_date": "2026-01-01",
+            "assets": {
+              "directory": ".",
+              "not_found_handling": "single-page-application"
+            }
+          }
+          EOF
+
+      - name: Publish Cloudflare branch (cloudflare-web)
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: build/web
+          branch: cloudflare-web
+
+      - name: Build Web for GitHub Pages (archive / redirection)
+        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4

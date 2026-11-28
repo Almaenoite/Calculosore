@@ -38,4 +38,16 @@ class CellData {
     if (!isCrossedOut) return text;
     return crossedDigit;
   }
+
+  Map<String, dynamic> toJson() => {
+        't': text,
+        'l': topLeftCarry,
+        'r': topRightCarry,
+      };
+
+  factory CellData.fromJson(Map<String, dynamic> json) => CellData(
+        text: (json['t'] as String?) ?? '',
+        topLeftCarry: (json['l'] as String?) ?? '',
+        topRightCarry: (json['r'] as String?) ?? '',
+      );
 }

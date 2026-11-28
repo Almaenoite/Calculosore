@@ -12,7 +12,7 @@ class VerifierService {
 
     if (lineRows.isEmpty) {
       _showError(context,
-          "La ligne de séparation (____) est obligatoire.\nÉcris des tirets bas pour séparer le calcul du résultat.");
+          "La ligne de séparation (____) est obligatoire.\nFais un appui long sur une case et choisis la barre (___) pour séparer le calcul du résultat.");
       return;
     }
 
@@ -39,21 +39,6 @@ class VerifierService {
     if (op.isEmpty) {
       _showError(context,
           "Le signe de l'opération (+, -, x) doit être placé sur la deuxième ligne, à gauche du nombre.");
-      return;
-    }
-
-    // 2b. Vérifier que le signe '=' est présent
-    bool hasEqual = false;
-    for (int i = 0; i < state.rows; i++) {
-      for (int j = 0; j < state.cols; j++) {
-        if (state.cells[i][j].valueForVerification.trim() == '=') {
-          hasEqual = true;
-          break;
-        }
-      }
-    }
-    if (!hasEqual) {
-      _showError(context, "Il manque le signe '=' dans ton calcul.");
       return;
     }
 

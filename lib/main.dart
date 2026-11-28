@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'screens/grid_screen.dart';
+import 'services/auth_service.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setPreferredOrientations([
+  await AuthService.instance.init();
+  await SystemChrome.setPreferredOrientations([
     DeviceOrientation.landscapeRight,
     DeviceOrientation.landscapeLeft,
-  ]).then((_) {
-    runApp(const CalculosoreApp());
-  });
+  ]);
+  runApp(const CalculosoreApp());
 }
 
 class CalculosoreApp extends StatelessWidget {
