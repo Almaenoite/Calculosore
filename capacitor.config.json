@@ -1,8 +1,12 @@
 {
-  "appId": "com.calculosore.app",
+  "appId": "fr.faunedamental.calculosore",
   "appName": "Calculosore",
   "webDir": "web",
   "server": {
     "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FBF7F0"
   }
 }

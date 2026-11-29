@@ -95,7 +95,7 @@
   function getOAuthRedirectUrl() {
     const cfg = getConfig();
     if (isElectron()) return cfg.OAUTH_REDIRECTS?.desktop || 'calculosore://auth-callback';
-    if (isCapacitor()) return cfg.OAUTH_REDIRECTS?.android || 'com.calculosore.app://auth-callback';
+    if (isCapacitor()) return cfg.OAUTH_REDIRECTS?.android || 'fr.faunedamental.calculosore://auth-callback';
     if (global.location.protocol === 'http:' || global.location.protocol === 'https:') {
       return global.location.origin + global.location.pathname;
     }

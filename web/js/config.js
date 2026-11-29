@@ -13,7 +13,7 @@
 
     OAUTH_REDIRECTS: {
       desktop: 'calculosore://auth-callback',
-      android: 'com.calculosore.app://auth-callback'
+      android: 'fr.faunedamental.calculosore://auth-callback'
     },
 
     PRICING: {
