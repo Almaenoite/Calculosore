@@ -2,11 +2,12 @@
   "name": "calculosore",
   "version": "2.0.0",
   "description": "Calculosore — Opérations posées pour enfants (Web/PWA, Windows .exe via Electron, Android via Capacitor)",
+  "author": "Faunedamental <faunedamental@gmail.com>",
   "main": "desktop/main.js",
   "private": true,
   "scripts": {
     "desktop:dev": "electron .",
-    "desktop:build": "electron-builder --win",
+    "desktop:build": "electron-builder --win --publish never",
     "android:init": "npx cap add android",
     "android:sync": "npx cap sync android",
     "android:open": "npx cap open android"
